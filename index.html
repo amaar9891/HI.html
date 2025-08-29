@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام إدارة بيانات الناخبين</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#667eea">
+  <style>
+    body { font-family: Tahoma, sans-serif; margin: 0; padding: 0; background: #f9f9f9; }
+    header { background: linear-gradient(90deg,#667eea,#764ba2); color: #fff; padding: 1rem; text-align: center; }
+    main { padding: 1rem; }
+    .hidden { display: none; }
+    .btn { background: #667eea; color: #fff; padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; }
+    .btn:hover { background: #5a67d8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background: #eee; }
+    #reader { margin: 1rem auto; width: 250px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📋 نظام إدارة بيانات الناخبين</h1>
+  </header>
+  <main>
+    <section id="formSection">
+      <h2>إضافة ناخب جديد</h2>
+      <form id="voterForm">
+        <label>اسم الناخب</label>
+        <input type="text" id="voterName" required><br><br>
+        
+        <label>رقم البطاقة</label>
+        <input type="text" id="voterCard" required><br><br>
+
+        <button type="button" class="btn" id="startScanner">تشغيل الكاميرا لمسح الباركود</button>
+        <div id="reader" class="hidden"></div><br>
+
+        <button type="submit" class="btn">💾 حفظ</button>
+      </form>
+    </section>
+
+    <section id="tableSection" class="hidden">
+      <h2>قائمة الناخبين</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>رقم البطاقة</th>
+          </tr>
+        </thead>
+        <tbody id="voterTable"></tbody>
+      </table>
+      <button class="btn" onclick="showForm()">➕ إضافة ناخب</button>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+</body>
+</html>
